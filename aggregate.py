@@ -104,3 +104,82 @@ print(
 # which was about 26% above the monthly average.
 
 # Exercise 3
+
+plt.figure(figsize=(10, 6))
+
+plt.hist(
+    df["revenue"],
+    bins=20,
+    color="mediumpurple",
+    edgecolor="black"
+)
+
+plt.title("Distribution of Order Sizes")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+
+plt.savefig("charts/q3_order_distribution.png")
+plt.close()
+
+median_order = df["revenue"].median()
+mean_order = df["revenue"].mean()
+skewness = df["revenue"].skew()
+
+print(f"Median order size: ${median_order:,.2f}")
+print(f"Mean order size: ${mean_order:,.2f}")
+print(f"Skewness: {skewness:.2f}")
+
+# The distribution is right-skewed, so the median better
+# represents a typical order because a few unusually large
+# orders pull the mean upward.
+
+# Exercise 4 
+
+df["day_of_week"] = df["order_date"].dt.day_name()
+
+day_order = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday"
+]
+
+daily_orders = (
+    df.groupby("day_of_week")
+    .size()
+    .reindex(day_order, fill_value=0)
+)
+
+print(daily_orders)
+
+plt.figure(figsize=(10, 6))
+
+plt.bar(
+    daily_orders.index,
+    daily_orders.values,
+    color="teal"
+)
+
+plt.title("Number of Orders by Day of the Week")
+plt.xlabel("Day of the Week")
+plt.ylabel("Number of Orders")
+plt.xticks(rotation=30)
+plt.tight_layout()
+
+plt.savefig("charts/q4_custom.png")
+plt.close()
+
+print(
+    f"{daily_orders.idxmax()} had the most orders "
+    f"with {daily_orders.max()} orders."
+)
+
+# Thursday had the most orders, so management could
+# consider scheduling more employees on Thursdays
+# to handle the higher demand.
+
+# Exercise 5 
