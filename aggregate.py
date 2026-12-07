@@ -1,0 +1,106 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import calendar
+
+df = pd.read_csv("data/clean_sales.csv")
+
+df["order_date"] = pd.to_datetime(df["order_date"])
+
+# Exercise 1 
+region_revenue = (
+    df.groupby("region")["revenue"]
+    .sum()
+    .reset_index()
+    .sort_values("revenue", ascending=False)
+)
+
+print(region_revenue)
+
+plt.figure(figsize=(10, 6))
+
+sns.barplot(
+    data=region_revenue,
+    x="region",
+    y="revenue",
+    color="steelblue"
+)
+
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+
+plt.savefig("charts/q1_revenue_by_region.png")
+plt.close()
+
+top_region = region_revenue.iloc[0]
+
+print(
+    f"{top_region['region']} generated the highest "
+    f"revenue at ${top_region['revenue']:,.2f}."
+)
+# The South region generated the highest total revenue at approximately $610,000.
+
+# Exercise 2
+
+df["month"] = df["order_date"].dt.month
+
+monthly_revenue = (
+    df.groupby("month")["revenue"]
+    .sum()
+    .reindex(range(1, 13), fill_value=0)
+    .reset_index()
+)
+
+print(monthly_revenue)
+
+plt.figure(figsize=(10, 6))
+
+plt.plot(
+    monthly_revenue["month"],
+    monthly_revenue["revenue"],
+    marker="o",
+    color="green",
+    linewidth=2
+)
+
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+
+plt.xticks(
+    range(1, 13),
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+)
+
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+plt.savefig("charts/q2_monthly_trend.png")
+plt.close()
+
+peak_row = monthly_revenue.loc[
+    monthly_revenue["revenue"].idxmax()
+]
+
+peak_month = int(peak_row["month"])
+peak_revenue = peak_row["revenue"]
+
+average_revenue = monthly_revenue["revenue"].mean()
+
+percent_above = (
+    (peak_revenue - average_revenue)
+    / average_revenue
+) * 100
+
+print(
+    f"{calendar.month_name[peak_month]} had the highest "
+    f"revenue, {percent_above:.2f}% above average."
+)
+
+# December had the highest revenue at approximately $200,000,
+# which was about 26% above the monthly average.
+
+# Exercise 3
