@@ -40,6 +40,7 @@ print(
     f"{top_region['region']} generated the highest "
     f"revenue at ${top_region['revenue']:,.2f}."
 )
+
 # The South region generated the highest total revenue at approximately $610,000.
 
 # Exercise 2
@@ -183,3 +184,56 @@ print(
 # to handle the higher demand.
 
 # Exercise 5 
+
+sns.barplot(
+    data=region_revenue,
+    x="region",
+    y="revenue",
+    color="steelblue"
+)
+
+# Seaborn lets me use column names directly from
+# the DataFrame instead of passing separate data series.
+# I used Seaborn for the revenue by region chart in Q1.
+# Seaborn made it easier to create the chart because
+# I could use column names directly from the DataFrame.
+
+# Exercise 6 
+
+region_summary = (
+    df.groupby("region")
+    .agg(
+        total_revenue=("revenue", "sum"),
+        order_count=("revenue", "size")
+    )
+    .reset_index()
+)
+
+region_summary["average_order_value"] = (
+    region_summary["total_revenue"]
+    / region_summary["order_count"]
+)
+
+print(region_summary.round(2))
+
+most_orders = region_summary.loc[
+    region_summary["order_count"].idxmax()
+]
+
+highest_average = region_summary.loc[
+    region_summary["average_order_value"].idxmax()
+]
+
+print(
+    f"{most_orders['region']} had the most orders "
+    f"with {most_orders['order_count']} orders."
+)
+
+print(
+    f"{highest_average['region']} had the highest "
+    f"average order value at "
+    f"${highest_average['average_order_value']:,.2f}."
+)
+
+# The South region had the most orders with 1,465 orders.
+# The North region had the highest average order value at $459.07.
