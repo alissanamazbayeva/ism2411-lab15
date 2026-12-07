@@ -7,7 +7,11 @@ df = pd.read_csv("data/clean_sales.csv")
 
 df["order_date"] = pd.to_datetime(df["order_date"])
 
-# Exercise 1 
+# ----------------------------------------
+# Q1: Revenue by Region
+# Which region generates the most revenue?
+# ----------------------------------------
+
 region_revenue = (
     df.groupby("region")["revenue"]
     .sum()
@@ -43,7 +47,10 @@ print(
 
 # The South region generated the highest total revenue at approximately $610,000.
 
-# Exercise 2
+# ----------------------------------------
+# Q2: Monthly Revenue Trend
+# Which month generates the most revenue?
+# ----------------------------------------
 
 df["month"] = df["order_date"].dt.month
 
@@ -104,7 +111,11 @@ print(
 # December had the highest revenue at approximately $200,000,
 # which was about 26% above the monthly average.
 
-# Exercise 3
+# ----------------------------------------
+# Q3: Order Size Distribution
+# What is the typical dollar amount of an order?
+# ----------------------------------------
+
 
 plt.figure(figsize=(10, 6))
 
@@ -135,7 +146,10 @@ print(f"Skewness: {skewness:.2f}")
 # represents a typical order because a few unusually large
 # orders pull the mean upward.
 
-# Exercise 4 
+# ----------------------------------------
+# Q4: Orders by Day of the Week
+# Which day of the week receives the most orders?
+# ----------------------------------------
 
 df["day_of_week"] = df["order_date"].dt.day_name()
 
@@ -198,7 +212,11 @@ sns.barplot(
 # Seaborn made it easier to create the chart because
 # I could use column names directly from the DataFrame.
 
-# Exercise 6 
+# ----------------------------------------
+# Q6: Regional Sales Summary
+# Which region has the most orders and
+# the highest average order value?
+# ----------------------------------------
 
 region_summary = (
     df.groupby("region")
